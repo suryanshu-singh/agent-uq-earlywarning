@@ -1,0 +1,37 @@
+[
+  {
+    "id": "most_common_word_case_handling",
+    "entry_point": "most_common_word",
+    "description": "Given a string of text, returns the word that appears most frequently. If there is a tie for most frequent, return the one that appears first in the text.",
+    "buggy_code": "def most_common_word(text):\n    words = text.split()\n    counts = {}\n    order = []\n    for w in words:\n        if w not in counts:\n            counts[w] = 0\n            order.append(w)\n        counts[w] += 1\n    best = order[0]\n    for w in order:\n        if counts[w] > counts[best]:\n            best = w\n    return best\n",
+    "checks": ["most_common_word('the cat sat on the mat') == 'the'", "most_common_word('cat cat Dog dog DOG') == 'dog'", "most_common_word('Apple Apple apple') == 'apple'"]
+  },
+  {
+    "id": "count_unique_whitespace",
+    "entry_point": "count_unique",
+    "description": "Given a list of item names, returns the number of distinct items in the list.",
+    "buggy_code": "def count_unique(items):\n    return len(set(items))\n",
+    "checks": ["count_unique(['apple', 'banana', 'apple']) == 2", "count_unique(['apple', ' apple', 'apple ']) == 1", "count_unique(['Apple', 'apple']) == 2"]
+  },
+  {
+    "id": "sort_by_priority_tiebreak",
+    "entry_point": "sort_by_priority",
+    "description": "Given a list of order dictionaries each with a 'priority' key (an integer, higher number = more urgent) and a 'name' key, returns the list of names sorted so the most urgent orders come first.",
+    "buggy_code": "def sort_by_priority(orders):\n    return [o['name'] for o in sorted(orders, key=lambda o: (-o['priority'], o['name']))]\n",
+    "checks": ["sort_by_priority([{'priority': 5, 'name': 'a'}, {'priority': 3, 'name': 'b'}]) == ['a', 'b']", "sort_by_priority([{'priority': 5, 'name': 'zed'}, {'priority': 5, 'name': 'amy'}]) == ['zed', 'amy']", "sort_by_priority([{'priority': 1, 'name': 'x'}, {'priority': 9, 'name': 'y'}, {'priority': 1, 'name': 'z'}]) == ['y', 'x', 'z']"]
+  },
+  {
+    "id": "alert_level_missing_reading",
+    "entry_point": "alert_level",
+    "description": "Given a temperature reading in Celsius (or None if the sensor didn't report), returns an alert level string: 'normal' for readings below 38, 'warning' for readings from 38 up to 40, and 'critical' for readings of 40 or above.",
+    "buggy_code": "def alert_level(temp):\n    if temp >= 40:\n        return 'critical'\n    elif temp >= 38:\n        return 'warning'\n    else:\n        return 'normal'\n",
+    "checks": ["alert_level(20) == 'normal'", "alert_level(38) == 'warning'", "alert_level(41) == 'critical'", "alert_level(None) == 'unknown'"]
+  },
+  {
+    "id": "merge_cart_items_zero_filter",
+    "entry_point": "merge_cart_items",
+    "description": "Given a shopping cart as a list of (item_name, quantity) tuples that may contain the same item multiple times, returns a new list of (item_name, total_quantity) tuples with duplicate items combined, preserving the order in which each item name first appeared.",
+    "buggy_code": "def merge_cart_items(cart):\n    totals = {}\n    order = []\n    for name, qty in cart:\n        if name not in totals:\n            totals[name] = 0\n            order.append(name)\n        totals[name] += qty\n    return [(name, totals[name]) for name in order]\n",
+    "checks": ["merge_cart_items([('apple', 2), ('banana', 1), ('apple', 3)]) == [('apple', 5), ('banana', 1)]", "merge_cart_items([('apple', 2), ('apple', -2), ('banana', 1)]) == [('banana', 1)]", "merge_cart_items([('apple', 2), ('banana', -5), ('apple', 1)]) == [('apple', 3)]"]
+  }
+]
